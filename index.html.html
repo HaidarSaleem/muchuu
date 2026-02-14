@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>For Anggi 💖</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: "Georgia", serif;
+  background: url("https://images.unsplash.com/photo-1518199266791-5375a83190b7?q=80&w=1600&auto=format&fit=crop") center/cover no-repeat;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+body::after{
+  content:"";
+  position:fixed;
+  inset:0;
+  background: radial-gradient(circle at 20% 30%, rgba(255,255,255,0.25), transparent 40%),
+              radial-gradient(circle at 80% 70%, rgba(255,200,220,0.25), transparent 40%);
+  animation: glow 6s infinite alternate;
+}
+@keyframes glow{
+  from{opacity:.4}
+  to{opacity:.9}
+}
+
+.card {
+  position: relative;
+  z-index: 2;
+  background: rgba(255,255,255,0.94);
+  padding: 40px;
+  border-radius: 30px;
+  text-align: center;
+  max-width: 380px;
+  width: 90%;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.25);
+  font-style: italic;
+}
+
+h1 { color: #e91e63; }
+h2 { color: #ff4d6d; min-height: 50px; }
+
+button {
+  border: none;
+  padding: 12px 22px;
+  border-radius: 999px;
+  font-size: 16px;
+  cursor: pointer;
+  margin: 10px;
+  transition: transform .2s;
+}
+
+button:hover { transform: scale(1.1); }
+
+.yes {
+  background: linear-gradient(45deg,#ff4d88,#ff6b6b);
+  color: white;
+}
+
+.no {
+  background: #eee;
+  position: absolute;
+}
+
+.confetti, .rose, .flower, .heart {
+  position: fixed;
+  top: -10px;
+  animation: fall linear infinite;
+  z-index: 1;
+}
+
+@keyframes fall {
+  to { transform: translateY(110vh) rotate(360deg); }
+}
+
+input {
+  padding: 10px;
+  border-radius: 20px;
+  border: 1px solid #ccc;
+  width: 80%;
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+.heartBeat {
+  animation: beat 1s infinite;
+}
+@keyframes beat {
+  0%,100% { transform: scale(1); }
+  50% { transform: scale(1.15); }
+}
+</style>
+</head>
+
+<body>
+
+<!-- PASSWORD -->
+<div class="card" id="passwordBox">
+  <h1>Secret for Anggi 💌</h1>
+  <p>Enter the magic word</p>
+  <input id="pass" placeholder="Password..." />
+  <br/>
+  <button class="yes" onclick="checkPass()">Open ❤️</button>
+</div>
+
+<!-- MAIN -->
+<div class="card" id="mainBox" style="display:none;">
+  <h1>ANGGI & Haidar 💖</h1>
+  <h2 id="typing"></h2>
+
+  <div style="position:relative;height:80px;">
+    <button class="yes" onclick="sayYes()">Yes 💕</button>
+    <button class="no" id="noBtn">No 🙈</button>
+  </div>
+</div>
+
+<script>
+const correct = "ANGGI";
+
+function checkPass(){
+  const v = document.getElementById("pass").value.toUpperCase();
+  if(v === correct){
+    document.getElementById("passwordBox").style.display="none";
+    document.getElementById("mainBox").style.display="block";
+    startDecor();
+    typeText("Will you be my Valentine? 🌹");
+  }
+}
+
+function typeText(text){
+  let i = 0;
+  const el = document.getElementById("typing");
+  const interval = setInterval(()=>{
+    el.textContent += text[i];
+    i++;
+    if(i >= text.length) clearInterval(interval);
+  }, 60);
+}
+
+const noBtn = document.getElementById("noBtn");
+noBtn?.addEventListener("mouseover", moveNo);
+
+function moveNo(){
+  noBtn.style.left = Math.random()*200 + "px";
+  noBtn.style.top = Math.random()*60 + "px";
+}
+
+function sayYes(){
+  const box = document.getElementById("mainBox");
+  box.innerHTML = `
+    <h1 class='heartBeat'>She said YES 💞</h1>
+    <p>
+      No matter how far the distance is between us,<br>
+      my heart has always found its home in you.<br><br>
+
+      Every late-night message, every silent prayer,<br>
+      every moment of missing you…<br>
+      only made my love grow deeper and stronger.<br><br>
+
+      I may not hold your hand every day,<br>
+      but I hold your heart in every heartbeat of mine.<br><br>
+
+      And one day, distance will disappear,<br>
+      and it will be just you and me… together, forever. ❤️
+    </p>
+    <p><strong>Aku mencintaimu lebih dari jarak yang memisahkan kita.</strong></p>
+  `;
+  startConfetti();
+}
+
+function startDecor(){
+  for(let i=0;i<20;i++) create("🌹","rose",6);
+  for(let i=0;i<15;i++) create("🌸","flower",8);
+  for(let i=0;i<12;i++) create("❤️","heart",7);
+}
+
+function startConfetti(){
+  for(let i=0;i<40;i++) create("✨","confetti",3);
+}
+
+function create(emoji,cls,dur){
+  const e=document.createElement("div");
+  e.className=cls;
+  e.textContent=emoji;
+  e.style.left=Math.random()*100+"vw";
+  e.style.animationDuration=(dur+Math.random()*3)+"s";
+  document.body.appendChild(e);
+}
+</script>
+
+</body>
+</html>
